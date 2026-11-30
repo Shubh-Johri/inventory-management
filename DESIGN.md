@@ -6,10 +6,9 @@ This project will be used to store information about the stock that a oraganisat
 ---
 
 ## Roles
-There will be three roles:
+There will be two roles:
 1) STAFF: This role is only allowed to view stock and record stock changes.
 2) ADMIN: This role is allowed to add and delete product and everything else a STAFF does.
-3) USER: This role can only access the stock for viewing and can only request for stock.
 
 ---
 
