@@ -1,7 +1,7 @@
 # Inventory Management System
 
 ## Overview
-This project will be used to store information about the stock that a oraganisation holds. This will use Spring Boot, MySQL, and Java.
+This project stores information about the stock that a organisation holds. Admins manage products and users, and staff record stock in and out. This will use Spring Boot, MySQL, and Java.
 
 ---
 
@@ -64,7 +64,7 @@ There will be two roles:
 4) Every stock change creates a StockMovement record.
 5) A product is low stock when quantity < reorderLevel.
 6) Only an ADMIN can delete a product or create users. STAFF can view products and record stock changes.
-7) A product can't be deleted while it has movement history. Either block it, or mark it inactive instead.
+7) A product can't be deleted while it has movement history, it should be blocked.
 
 ---
 
