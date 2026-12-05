@@ -65,6 +65,8 @@ There will be two roles:
 5) A product is low stock when quantity < reorderLevel.
 6) Only an ADMIN can delete a product or create users. STAFF can view products and record stock changes.
 7) Decision: deletion is blocked (409) if the product has stock movements.
+8) Decision: Insufficient stock returns 409 and changes nothing.
+9) Decision: Movement user comes from the request until login exists (Day 29).
 
 ---
 
