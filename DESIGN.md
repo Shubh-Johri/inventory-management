@@ -64,7 +64,7 @@ There will be two roles:
 4) Every stock change creates a StockMovement record.
 5) A product is low stock when quantity < reorderLevel.
 6) Only an ADMIN can delete a product or create users. STAFF can view products and record stock changes.
-7) A product can't be deleted while it has movement history, it should be blocked.
+7) Decision: deletion is blocked (409) if the product has stock movements.
 
 ---
 

@@ -34,4 +34,15 @@ public class ProductController {
     public ProductResponse getById(@PathVariable Integer id) {
         return productService.getById(id);
     }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(@PathVariable Integer id, @RequestBody ProductRequest request) {
+        return productService.update(id, request);          // 200
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+        productService.delete(id);
+        return ResponseEntity.noContent().build();           // 204
+    }
 }
