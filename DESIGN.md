@@ -102,6 +102,27 @@ com.shubh.inventory
 
 ---
 
+## Error responses
+```
+
+json
+{
+  "timestamp": "...",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "...",
+  "path": "/products"
+}
+
+```
+| Status | Situations |
+| --- | --- |
+|400 | Invalid request fields or failed validation (e.g., non-positive price, negative reorder level, blank/over-length name or SKU, invalid stock quantity such as <= 0, missing/invalid category reference) |
+|404 | Requested resource does not exist (e.g., product or category ID not found) |
+|409 | Request conflicts with current data or state (e.g., duplicate SKU on create/update, deleting a product with stock movements, insufficient stock on stock-out) |
+
+---
+
 ## Author
 
 Shubh Johri

@@ -22,8 +22,6 @@ import java.util.List;
 @Service
 public class StockService {
 
-    private static final int MAX_REASON_LENGTH = 100;
-
     private final ProductRepository productRepository;
     private final StockMovementRepository stockMovementRepository;
     private final UserRepository userRepository;
@@ -60,7 +58,6 @@ public class StockService {
     }
 
     private ProductResponse applyMovement(Integer productId, StockRequest request, MovementType type) {
-        validate(request);
 
         User user = userRepository.findById(request.userId())
                 .orElseThrow(() -> new InvalidStockRequestException("User not found: " + request.userId()));
@@ -99,18 +96,5 @@ public class StockService {
             return null;
         }
         return reason.trim();
-    }
-
-    private void validate(StockRequest r) {
-        if (r.quantity() == null || r.quantity() <= 0) {
-            throw new InvalidStockRequestException("Quantity must be greater than 0");
-        }
-        if (r.userId() == null) {
-            throw new InvalidStockRequestException("userId is required");
-        }
-        if (r.reason() != null && r.reason().trim().length() > MAX_REASON_LENGTH) {
-            throw new InvalidStockRequestException(
-                    "Reason must be at most " + MAX_REASON_LENGTH + " characters");
-        }
     }
 }
