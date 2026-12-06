@@ -26,8 +26,14 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<ProductResponse> getAll() {
-        return productService.getAll();
+    public List<ProductResponse> search(@RequestParam(required = false) String name,
+                                        @RequestParam(required = false) String category) {
+        return productService.search(name, category);
+    }
+
+    @GetMapping("/low-stock")
+    public List<ProductResponse> lowStock() {
+        return productService.getLowStock();
     }
 
     @GetMapping("/{id}")

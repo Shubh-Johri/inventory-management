@@ -81,8 +81,8 @@ There will be two roles:
 |DELETE | /products/{id} | delete a product | ADMIN |
 |POST | /products/{id}/stock-in | add stock | ADMIN, STAFF |
 |POST | /products/{id}/stock-out | remove stock | ADMIN, STAFF |
-|GET | /products/low-stock | products needing reorder | any logged-in user |
-|GET | /products?name=...&category=... | search and filter | any logged-in user |
+|GET | /products/low-stock | quantity < reorderLevel, lowest quantity first | any logged-in user |
+|GET | /products?name=...&category=... | name contains, category exact, both ignoring capitals; no match returns an empty list | any logged-in user |
 |GET | /products/{id}/movements | stock history | any logged-in user |
 |POST | /auth/login | log in | anyone |
 

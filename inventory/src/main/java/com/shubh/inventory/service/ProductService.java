@@ -57,9 +57,29 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public List<ProductResponse> getAll() {
+    public List<ProductResponse> search(String name, String category) {
+        String nameFilter = (name == null) ? "" : name.trim();
+        String categoryFilter = (category == null) ? "" : category.trim();
+
+        List<Product> products;
+        if (categoryFilter.isEmpty()) {
+            products = productRepository.findByNameContainingIgnoreCaseOrderByNameAsc(nameFilter);
+        } else {
+            products = productRepository
+                    .findByNameContainingIgnoreCaseAndCategoryNameIgnoreCaseOrderByNameAsc(
+                           nameFilter, categoryFilter);
+       }
+        return toResponses(products);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getLowStock() {
+        return toResponses(productRepository.findLowStock());
+    }
+
+    private List<ProductResponse> toResponses(List<Product> products) {
         List<ProductResponse> result = new ArrayList<>();
-        for (Product product : productRepository.findAll()) {
+        for (Product product : products) {
             result.add(ProductResponse.from(product));
         }
         return result;
