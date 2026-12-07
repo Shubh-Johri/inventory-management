@@ -63,10 +63,10 @@ There will be two roles:
 3) Stock can never go below 0: removing more than is available is rejected.
 4) Every stock change creates a StockMovement record.
 5) A product is low stock when quantity < reorderLevel.
-6) Only an ADMIN can delete a product or create users. STAFF can view products and record stock changes.
+6) Only an ADMIN can create users or create, update, or delete products. STAFF can view products, view movements, and record stock changes.
 7) Decision: deletion is blocked (409) if the product has stock movements.
 8) Decision: Insufficient stock returns 409 and changes nothing.
-9) Decision: Movement user comes from the request until login exists (Day 29).
+9) Decision: Movement attribution comes from the authenticated user rather than a request-supplied user ID.
 
 ---
 
@@ -84,7 +84,8 @@ There will be two roles:
 |GET | /products/low-stock | quantity < reorderLevel, lowest quantity first | any logged-in user |
 |GET | /products?name=...&category=... | name contains, category exact, both ignoring capitals; no match returns an empty list | any logged-in user |
 |GET | /products/{id}/movements | stock history | any logged-in user |
-|POST | /auth/login | log in | anyone |
+|GET | /auth/me | current authenticated user & roles | any logged-in user |
+|POST | /users | create a user | ADMIN |
 
 ---
 
@@ -103,9 +104,7 @@ com.shubh.inventory
 ---
 
 ## Error responses
-```
-
-json
+```json
 {
   "timestamp": "...",
   "status": 400,
@@ -113,13 +112,22 @@ json
   "message": "...",
   "path": "/products"
 }
-
 ```
 | Status | Situations |
 | --- | --- |
 |400 | Invalid request fields or failed validation (e.g., non-positive price, negative reorder level, blank/over-length name or SKU, invalid stock quantity such as <= 0, missing/invalid category reference) |
 |404 | Requested resource does not exist (e.g., product or category ID not found) |
 |409 | Request conflicts with current data or state (e.g., duplicate SKU on create/update, deleting a product with stock movements, insufficient stock on stock-out) |
+
+---
+
+## Security
+
+- **Authentication:** HTTP Basic over HTTPS (intended for TLS in production).
+- **Password storage:** Passwords are hashed with BCrypt (`$2a$...`), never stored in plain text.
+- **Session handling:** Stateless / API authentication (no session-based login flow).
+- **401 vs 403:** `401 Unauthorized` means missing or invalid credentials; `403 Forbidden` means authenticated, but lacking the required role (`ADMIN` vs `STAFF`).
+- **Initial admin:** Created on startup via bootstrap configuration (`app.bootstrap.admin.*`) when no initial admin exists yet.
 
 ---
 
