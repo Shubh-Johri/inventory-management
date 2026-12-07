@@ -34,14 +34,17 @@ public class GlobalExceptionHandler {
     // ---- 409: valid request, but it clashes with the current data ----
     @ExceptionHandler({DuplicateSkuException.class,
                        InsufficientStockException.class,
-                       ProductInUseException.class})
+                       ProductInUseException.class,
+                       DuplicateUsernameException.class})
     public ResponseEntity<ApiError> handleConflict(RuntimeException ex,
                                                    HttpServletRequest request) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), request, List.of());
     }
 
     // ---- 400: the request refers to something that is not there ----
-    @ExceptionHandler({InvalidProductException.class, InvalidStockRequestException.class})
+    @ExceptionHandler({InvalidProductException.class,
+                        InvalidStockRequestException.class,
+                        InvalidUserException.class})
     public ResponseEntity<ApiError> handleBadRequest(RuntimeException ex,
                                                      HttpServletRequest request) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request, List.of());

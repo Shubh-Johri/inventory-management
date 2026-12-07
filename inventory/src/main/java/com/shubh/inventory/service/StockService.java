@@ -35,13 +35,13 @@ public class StockService {
     }
 
     @Transactional
-    public ProductResponse stockIn(Integer productId, StockRequest request) {
-        return applyMovement(productId, request, MovementType.IN);
+    public ProductResponse stockIn(Integer productId, StockRequest request, String username) {
+        return applyMovement(productId, request, MovementType.IN, username);
     }
 
     @Transactional
-    public ProductResponse stockOut(Integer productId, StockRequest request) {
-        return applyMovement(productId, request, MovementType.OUT);
+    public ProductResponse stockOut(Integer productId, StockRequest request, String username) {
+        return applyMovement(productId, request, MovementType.OUT, username);
     }
 
     @Transactional(readOnly = true)
@@ -57,11 +57,11 @@ public class StockService {
         return result;
     }
 
-    private ProductResponse applyMovement(Integer productId, StockRequest request, MovementType type) {
+    private ProductResponse applyMovement(Integer productId, StockRequest request, MovementType type, String username) {
 
-        User user = userRepository.findById(request.userId())
-                .orElseThrow(() -> new InvalidStockRequestException("User not found: " + request.userId()));
-
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalStateException("Authenticated user not found: " + username));
+                
         // lock this product's row until the transaction ends
         Product product = productRepository.findByIdForUpdate(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));

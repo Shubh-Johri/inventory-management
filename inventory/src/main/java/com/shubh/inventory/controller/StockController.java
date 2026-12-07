@@ -5,6 +5,7 @@ import com.shubh.inventory.dto.StockMovementResponse;
 import com.shubh.inventory.dto.StockRequest;
 import com.shubh.inventory.service.StockService;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 import jakarta.validation.Valid;
 
 import java.util.List;
@@ -21,14 +22,16 @@ public class StockController {
 
     @PostMapping("/stock-in")
     public ProductResponse stockIn(@PathVariable Integer productId,
-                                   @Valid @RequestBody StockRequest request) {
-        return stockService.stockIn(productId, request);
+                               @Valid @RequestBody StockRequest request,
+                               Authentication authentication) {
+        return stockService.stockIn(productId, request, authentication.getName());
     }
 
     @PostMapping("/stock-out")
     public ProductResponse stockOut(@PathVariable Integer productId,
-                                    @Valid @RequestBody StockRequest request) {
-        return stockService.stockOut(productId, request);
+                                @Valid @RequestBody StockRequest request,
+                                Authentication authentication) {
+        return stockService.stockOut(productId, request, authentication.getName());
     }
 
     @GetMapping("/movements")

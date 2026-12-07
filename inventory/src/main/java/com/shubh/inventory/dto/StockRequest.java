@@ -11,8 +11,5 @@ public record StockRequest(
         Integer quantity,
 
         @Size(max = 100, message = "Reason must be at most 100 characters")
-        String reason,             // optional
-
-        @NotNull(message = "userId is required")
-        Integer userId             // TEMPORARY: comes from the login on Day 29
+        String reason              // optional
 ) { }
