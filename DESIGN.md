@@ -131,6 +131,14 @@ com.shubh.inventory
 
 ---
 
+## Testing
+
+- **Coverage:** Service and controller logic for business rules 1, 2, 3, 5, 6, and 7, DTO/request validation, repository queries, and security access rules.
+- **How to run:** Run `.\mvnw.cmd test` inside `inventory` (or `.\mvnw.cmd test "-Dtest=ClassName"` for one class), or run tests from VS Code's Testing view.
+- **Database:** Repository and integration tests use an in-memory H2 database configured in `src/test/resources/application.properties` so tests stay isolated from MySQL.
+
+---
+
 ## Author
 
 Shubh Johri
