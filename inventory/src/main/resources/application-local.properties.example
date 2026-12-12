@@ -1,0 +1,4 @@
+spring.datasource.password=choose-a-password
+
+app.bootstrap.admin.username=admin
+app.bootstrap.admin.password=change-me-on-first-run

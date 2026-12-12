@@ -107,4 +107,16 @@ class RequestValidationTest {
         assertTrue(messagesFor(new StockRequest(1, "r".repeat(101)))
                 .contains("Reason must be at most 100 characters"));
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"A B", "A<B>", "LAP_001", "é-1"})
+    void skuWithOtherCharacters_isRejected(String sku) {
+        assertTrue(messagesFor(product("Laptop", sku, "10", 3))
+                .contains("SKU may contain only letters, digits and hyphens"));
+    }
+
+    @Test
+    void skuWithSurroundingSpaces_isAccepted_becauseTheServiceTrimsIt() {
+        assertTrue(messagesFor(product("Laptop", "  LAP-001 ", "10", 3)).isEmpty());
+    }
 }
