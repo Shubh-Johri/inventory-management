@@ -18,7 +18,7 @@ public record ProductRequest(
 
         @NotBlank(message = "SKU is required")
         @Size(max = 30, message = "SKU must be at most 30 characters")
-        @Pattern(regexp = "\\s*[A-Za-z0-9-]+\\s*",
+        @Pattern(regexp = "\\s*[A-Za-z0-9-]*\\s*",
                  message = "SKU may contain only letters, digits and hyphens")
         String sku,
 

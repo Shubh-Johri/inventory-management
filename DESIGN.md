@@ -1,7 +1,7 @@
 # Inventory Management System
 
 ## Overview
-This project stores information about the stock that a organisation holds. Admins manage products and users, and staff record stock in and out. This will use Spring Boot, MySQL, and Java.
+This project stores information about the stock that an organisation holds. Admins manage products and users, and staff record stock in and out. This will use Spring Boot, MySQL, and Java.
 
 ---
 
@@ -67,10 +67,11 @@ There will be two roles:
 7) Decision: deletion is blocked (409) if the product has stock movements.
 8) Decision: Insufficient stock returns 409 and changes nothing.
 9) Decision: Movement attribution comes from the authenticated user rather than a request-supplied user ID.
+10) SKU may contain only letters, digits and hyphens.
 
 ---
 
-## Planned Endpoints
+## Endpoints
 
 |Method | URL | What it does | Who |
 | --- | --- | --- | --- |
@@ -93,12 +94,13 @@ There will be two roles:
 ```
 com.shubh.inventory
 ├── InventoryApplication.java
-├── controller/       ← ProductController, AuthController
-├── service/          ← ProductService, StockService
-├── repository/       ← ProductRepository, CategoryRepository, ...
-├── model/            ← Product, Category, User, StockMovement
-├── exception/        ← ProductNotFoundException, InsufficientStockException
-└── config/           ← security settings
+├── config/       ← AdminBootstrap, SecurityConfig, SecurityErrorHandler
+├── controller/   ← AuthController, ProductController, StockController, UserController
+├── service/      ← AppUserDetailsService, ProductService, StockService, UserService
+├── repository/   ← CategoryRepository, ProductRepository, StockMovementRepository, UserRepository
+├── model/        ← Category, MovementType, Product, Role, StockMovement, User
+├── dto/          ← ApiError, CreateUserRequest, ProductRequest, ProductResponse, StockMovementResponse, StockRequest, UserResponse
+└── exception/    ← DuplicateSkuException, DuplicateUsernameException, GlobalExceptionHandler, InsufficientStockException, InvalidProductException, InvalidStockRequestException, InvalidUserException, ProductInUseException, ProductNotFoundException
 ```
 
 ---
@@ -110,7 +112,8 @@ com.shubh.inventory
   "status": 400,
   "error": "Bad Request",
   "message": "...",
-  "path": "/products"
+  "path": "/products",
+  "fieldErrors": []
 }
 ```
 | Status | Situations |

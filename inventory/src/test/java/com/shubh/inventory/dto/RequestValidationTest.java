@@ -119,4 +119,9 @@ class RequestValidationTest {
     void skuWithSurroundingSpaces_isAccepted_becauseTheServiceTrimsIt() {
         assertTrue(messagesFor(product("Laptop", "  LAP-001 ", "10", 3)).isEmpty());
     }
+
+    @Test
+    void blankSku_reportsOnlyTheRequiredMessage() {
+        assertEquals(Set.of("SKU is required"), messagesFor(product("Laptop", "", "10", 3)));
+    }
 }

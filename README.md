@@ -2,7 +2,7 @@
 
 A REST API for tracking stock in a shop or warehouse: products, stock movements with a full audit trail, low-stock alerts and role-based access (ADMIN and STAFF). Built with Java, Spring Boot and MySQL.
 
-![All 74 automated tests passing](docs/screenshots/tests-passing.png)
+![All 75 automated tests passing](docs/screenshots/tests-passing.png)
 
 ## Features
 
@@ -13,7 +13,7 @@ A REST API for tracking stock in a shop or warehouse: products, stock movements 
 - **Low-stock alerts:** `GET /products/low-stock` lists products below their reorder level, most urgent first
 - **Authentication and roles:** HTTP Basic, BCrypt-hashed passwords, ADMIN and STAFF roles
 - **Consistent errors:** every error uses one JSON format and never exposes a stack trace
-- **Tested:** 74 automated tests (unit, web layer and integration)
+- **Tested:** 75 automated tests (unit, web layer and integration)
 
 ## Tech stack
 
@@ -124,7 +124,7 @@ The API starts on `http://localhost:8081`. The log should say `Created initial a
 ```bash
 curl -u admin:YOUR_PASSWORD http://localhost:8081/auth/me
 ```
-(On Windows PowerShell, use `curl.exe`.) You can also import the Postman collection from `docs/`, if one is included.
+(On Windows PowerShell, use `curl.exe`.)
 
 **Run the tests** (no MySQL needed, they use an in-memory database):
 ```bash
@@ -209,7 +209,7 @@ If only 3 are available, nothing changes and the response is `409 Conflict`:
 
 ## Testing
 
-74 automated tests:
+75 automated tests:
 - **Unit tests (Mockito):** the service rules, including "a rejected stock-out leaves no trace"
 - **Boundary tests:** low stock is strictly `quantity < reorderLevel`, and validation limits are tested at the edge
 - **Web-layer tests (MockMvc):** status codes and the error format
@@ -222,7 +222,25 @@ Known gap: tests run on H2, which does not include the hand-written MySQL `CHECK
 - `GET /products` has no pagination
 - No limit on failed login attempts
 - HTTP Basic sends credentials on every request, so it must run over HTTPS when deployed
-- Next: Docker, deployment, JWT tokens
+- Decimal stock quantities are accepted and truncated (see BUG-3).
+- Next: deployment
+
+## Screenshots
+
+**Postman Runner: API checks passing**
+![Postman Runner results for the Inventory API collection](docs/screenshots/runner-results.png)
+
+**401 without a login, 403 for the wrong role**
+![A 403 Forbidden for a STAFF user creating a product, and a 401 Unauthorized without credentials](docs/screenshots/unauthorized-vs-forbidden.png)
+
+**Not enough stock: 409, and nothing changes**
+![409 Conflict with the message Insufficient stock: 3 available, 7 requested](docs/screenshots/stock-out-conflict.png)
+
+**Low-stock alerts**
+![Low-stock products with the lowStock flag set to true](docs/screenshots/low-stock.png)
+
+**Validation errors are listed all at once**
+![400 Bad Request with a list of field errors](docs/screenshots/validation-errors.png)
 
 ## Author
 
